@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background: radial-gradient(circle at top,#1a2a3a,#0b1620);color:#fff;overflow:hidden;}
+
+/* Intro Screen */
+#intro{
+ position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ background:#0b1620;z-index:2000;transition:1s;
+}
+#intro h1{font-size:2.8rem;animation:fadeIn 2s ease forwards;opacity:0;}
+#intro p{margin-top:10px;opacity:0;animation:fadeIn 2s ease forwards 1s;}
+#enterBtn{margin-top:20px;padding:10px 25px;border:none;border-radius:25px;background:#00f7ff;color:#000;cursor:pointer;opacity:0;animation:fadeIn 2s ease forwards 2s;}
+
+@keyframes fadeIn{to{opacity:1;transform:translateY(0);}from{opacity:0;transform:translateY(30px);}}
+
+.container{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;text-align:center;z-index:2;}
+
+h1{font-size:3.2rem;animation: glow 2s infinite alternate;}
+@keyframes glow{from{text-shadow:0 0 10px #00f7ff;}to{text-shadow:0 0 30px #00f7ff,0 0 60px #00f7ff;}}
+
+button{margin-top:25px;padding:12px 28px;border:none;border-radius:30px;background:linear-gradient(45deg,#00f7ff,#00ffa6);color:#000;font-weight:600;cursor:pointer;transition:0.3s;}
+button:hover{transform:scale(1.1);}
+
+.moon{position:absolute;top:80px;right:120px;width:130px;height:130px;border-radius:50%;background:#fff;box-shadow:-25px 0 0 10px #0b1620;}
+
+.star{position:absolute;width:2px;height:2px;background:white;animation:twinkle 2s infinite;}
+@keyframes twinkle{0%,100%{opacity:0.2;}50%{opacity:1;}}
+
+.firework{position:absolute;width:5px;height:5px;border-radius:50%;animation:explode 1s ease-out forwards;}
+@keyframes explode{to{transform:translate(var(--x),var(--y));opacity:0;}}
+
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:#fff;color:#000;padding:30px;border-radius:20px;text-align:center;transition:0.4s;z-index:1000;}
+.popup.active{transform:translate(-50%,-50%) scale(1);}
+
+.overlay{position:fixed;width:100%;height:100%;background:rgba(0,0,0,0.7);opacity:0;pointer-events:none;transition:0.3s;}
+.overlay.active{opacity:1;pointer-events:all;}
+
+.lantern{position:absolute;width:20px;height:30px;background:orange;border-radius:10px;animation:float 6s linear infinite;}
+@keyframes float{from{transform:translateY(100vh);}to{transform:translateY(-10vh);}}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1>✨ Welcome ✨</h1>
+  <p>Tap to reveal something magical 🌙</p>
+  <button id="enterBtn">Enter 🎉</button>
+</div>
+
+<div class="moon"></div>
+<div id="stars"></div>
+<div id="lanterns"></div>
+
+<div class="container">
+  <h1>🌙 Eid Mubarak ✨</h1>
+  <p>May your life be filled with happiness, peace, and blessings 💫</p>
+  <button id="btn">Click for Surprise 🎁</button>
+</div>
+
+<div class="popup" id="popup">
+  <h2>💖 Eid Wishes</h2>
+  <p id="wishText"></p>
+  <br>
+  <button onclick="closeWish()">Close</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeWish()"></div>
+
+<!-- Better Music -->
+<audio id="music" preload="auto">
+  <source src="https://cdn.pixabay.com/audio/2023/03/21/audio_5f9c1d7d0e.mp3" type="audio/mpeg">
+</audio></audio>
+
+<script>
+// Intro logic
+const intro=document.getElementById('intro');
+const enterBtn=document.getElementById('enterBtn');
+enterBtn.addEventListener('click',()=>{
+ // unlock audio on first interaction
+ music.play().then(()=>{
+   music.pause();
+   music.currentTime = 0;
+ }).catch(()=>{});
+ intro.style.opacity='0';
+ setTimeout(()=>intro.style.display='none',1000);
+});
+
+// Stars
+const stars=document.getElementById('stars');
+for(let i=0;i<120;i++){
+ let s=document.createElement('div');
+ s.className='star';
+ s.style.top=Math.random()*100+'%';
+ s.style.left=Math.random()*100+'%';
+ stars.appendChild(s);
+}
+
+// Lanterns
+const lanterns=document.getElementById('lanterns');
+for(let i=0;i<10;i++){
+ let l=document.createElement('div');
+ l.className='lantern';
+ l.style.left=Math.random()*100+'%';
+ l.style.animationDuration=4+Math.random()*4+'s';
+ lanterns.appendChild(l);
+}
+
+const btn=document.getElementById('btn');
+const popup=document.getElementById('popup');
+const overlay=document.getElementById('overlay');
+const wishText=document.getElementById('wishText');
+const music=document.getElementById('music');
+
+const wishes=[
+ "Eid Mubarak! May Allah bless you always ✨",
+ "Wishing you happiness and success 🌙",
+ "May your dreams come true 💫",
+ "Stay blessed and joyful 🕌",
+ "Enjoy this beautiful Eid 💖"
+];
+
+btn.addEventListener('click',()=>{
+ popup.classList.add('active');
+ overlay.classList.add('active');
+ wishText.innerText=wishes[Math.floor(Math.random()*wishes.length)];
+
+ music.currentTime=0;
+ music.play().catch(()=>{
+  console.log('User interaction required for audio');
+});
+
+ for(let i=0;i<30;i++){
+  let f=document.createElement('div');
+  f.className='firework';
+  f.style.left='50%';
+  f.style.top='50%';
+  f.style.background=`hsl(${Math.random()*360},100%,50%)`;
+  f.style.setProperty('--x',(Math.random()-0.5)*500+'px');
+  f.style.setProperty('--y',(Math.random()-0.5)*500+'px');
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),1000);
+ }
+});
+
+function closeWish(){
+ popup.classList.remove('active');
+ overlay.classList.remove('active');
+ music.pause();
+}
+</script>
+
+</body>
+</html>
